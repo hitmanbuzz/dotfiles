@@ -82,6 +82,7 @@ pavucontrol
 fastfetch
 unzip
 git
+lazygit
 less
 stow
 vlc
