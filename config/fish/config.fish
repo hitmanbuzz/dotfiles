@@ -56,5 +56,21 @@ bind \cs tmux_picker_bind
 # Ctrl-F → sessionizer when outside tmux
 bind \cf tmux_sessionizer_bind
 
+# lazygit
+function lg
+    if not git rev-parse --is-inside-work-tree >/dev/null 2>&1
+        echo "Not inside a Git repository."
+        return 1
+    end
+
+    lazygit
+end
+
+bind \cg 'commandline -r lg; commandline -f execute'
+
 set -g fish_greeting
 starship init fish | source
+
+# bun
+set --export BUN_INSTALL "$HOME/.bun"
+set --export PATH $BUN_INSTALL/bin $PATH
