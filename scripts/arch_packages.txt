@@ -77,6 +77,7 @@ tumbler
 ffmpegthumbnailer
 udisks2
 ntfs-3g
+ntfsprogs
 gnome-disk-utility
 pavucontrol
 fastfetch
