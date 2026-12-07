@@ -13,6 +13,9 @@ C-f = ":sh tmux display-popup -E -w 80%% -h 80%% 'fish -ic tmux-sessionizer'"
 C-s = ":sh tmux display-popup -E -w 150 -h 30 'fish -ic tmux-session-picker'"
 C-g = ":sh tmux display-popup -E -w 80%% -h 80%% lazygit"
 
+[keys.normal.space]
+"." = "file_picker_in_current_directory"
+
 [editor.lsp]
 display-progress-messages = true
 
