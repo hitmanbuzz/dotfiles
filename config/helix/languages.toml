@@ -32,6 +32,21 @@ formatter = { command = "clang-format", args = ["--style=file"] }
 indent = { tab-width = 4, unit = "    "}
 
 [[language]]
+name = "nasm"
+scope = "source.nasm"
+injection-regex = "n?asm"
+file-types = ["asm", "nasm"]
+comment-token = ";"
+indent = { tab-width = 4, unit = "    " }
+
+[[language]]
+name = "gas"
+scope = "source.gas"
+file-types = ["s"]
+comment-token = "#"
+indent = { tab-width = 4, unit = "    " }
+
+[[language]]
 name = "javascript"
 auto-format = false
 indent = { tab-width = 4, unit = "    "}
@@ -109,9 +124,3 @@ auto-format = true
 file-types = ["glsl", "vs", "fs", "vert", "frag", "comp", "geom", "tesc", "tese"]
 language-servers = ["glsl_analyzer"]
 indent = { tab-width = 4, unit = "    "}
-
-# [[language]]
-# name = "assembly"
-# auto-format = true
-# file-types = ["asm", "s", "fasm", "nasm", "gas"]
-# indent = { tab-width = 4, unit = "    "}
