@@ -83,7 +83,7 @@ for package in $aur_packages
         echo (set_color green)"[✓]"(set_color normal)" $package is already installed"
     else
         echo (set_color yellow)"[→]"(set_color normal)" Installing $package from AUR..."
-        if yay -S --noconfirm $package
+        if yay -S --needed --noconfirm $package
             set new_aur (math $new_aur + 1)
         end
     end

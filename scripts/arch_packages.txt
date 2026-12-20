@@ -98,6 +98,9 @@ yt-dlp
 libxres
 unrar
 
+lsp-plugins
+rnnoise
+calf
 
 vlc-plugin-ffmpeg
 vlc-plugin-dbus
