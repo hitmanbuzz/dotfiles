@@ -65,6 +65,11 @@
       "name": "wlogout",
       "original_path": "./config/wlogout",
       "target_path": "~/.config"
+    },
+    {
+      "name": "easy-effects",
+      "original_path": "./config/easyeffects",
+      "target_path": "~/.local/share"
     }
   ]
 }
