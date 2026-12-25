@@ -62,6 +62,8 @@ pkg_cmd:
       - hyprland
       - hyprshutdown
       - hyprpolkitagent
+      - nvidia-open
+      - fish
       - foot
       - rofi
 
@@ -125,7 +127,8 @@ pkg_cmd:
       - libxres
       - unrar
 
-      # easy-effects plugins
+      # easy-effects
+      - easyeffects
       - lsp-plugins
       - rnnoise
       - calf
