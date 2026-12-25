@@ -242,6 +242,13 @@ post_cmd:
       - sudo snapper -c root create --description "Initial snapshot"
       - sudo snapper -c root list
 
+  - name: setup appimage integrator
+    enable: true
+    cmds:
+      - cd ./vendor/appimage-integrator-1.0.2
+      - chmod +x ./install
+      - ./install
+
   - name: setup symlinks
     enable: true
     cmds:
