@@ -8,12 +8,11 @@
 
 ### ⚠️ Reminder:
 
-`Hyprland` is not installed by default.
-If you are freshly installing `Arch Linux` then, I recommend you to install `Hyprland` through the `archinstall` script with the appropriate `GPU Driver` (mine is `Nvidia Propietary Driver` for my `RTX 3060 TI`).  
+`Hyprland` is not installed by default.<br>
+You need to setup your own `Rice Manager` yaml config because every user can have different packages to install on their Linux system
 
-For Display Manager, select `SDDM` as it works properly. Others also works but if you are new then select that option.
-
-**Symlinking Program**: *[Symlinker](https://github.com/hitmanbuzz/symlinker) (Made by Me)*
+**Symlinking Program**: *[Symlinker](https://github.com/hitmanbuzz/symlinker) (Made by Me)*<br>
+**Rice-Manager Program**: *[Rice Manager](https://github.com/hitmanbuzz/rice-manager) (Made by Me)*
 
 ## Full Installation
 ```
