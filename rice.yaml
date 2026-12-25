@@ -87,9 +87,14 @@ pkg_cmd:
       - gnome-disk-utility
       - pavucontrol
 
-      # other (cli)
+      # snapshots
       - snapper
       - snap-pac
+      - btrfs-progs
+      - grub-btrfs
+      - inotify-tools
+      
+      # other (cli)
       - bat
       - hwinfo
       - eza
@@ -196,7 +201,7 @@ post_cmd:
   - name: setup sddm theme
     enable: true
     cmds:
-      - chmod +x ../config/qylock/sddm.sh
+      - chmod +x ./config/qylock/sddm.sh
       - ./config/qylock/sddm.sh
     
   - name: setup cloudflare-warp
@@ -204,10 +209,35 @@ post_cmd:
     cmds:
       - sudo systemctl start warp-svc.service
       - sudo systemctl enable --now warp-svc.service
-      - sudo systemctl status warp-svc.service
       - echo "Warp Service Started..."
       - warp-cli registration new
       - echo "warp-cli registration done"
+
+  - name: setup snapper snapshots
+    enable: true
+    cmds:
+      - sudo snapper -c root create-config /
+
+      # configure snapshots
+      - sudo snapper -c root set-config TIMELINE_CREATE=yes
+      - sudo snapper -c root set-config TIMELINE_CLEANUP=yes
+      - sudo snapper -c root set-config NUMBER_CLEANUP=yes
+      - sudo snapper -c root set-config NUMBER_LIMIT=10
+      - sudo snapper -c root set-config NUMBER_LIMIT_IMPORTANT=5
+      - sudo snapper -c root set-config TIMELINE_LIMIT_HOURLY=5
+      - sudo snapper -c root set-config TIMELINE_LIMIT_DAILY=7
+      - sudo snapper -c root set-config TIMELINE_LIMIT_WEEKLY=4
+      - sudo snapper -c root set-config TIMELINE_LIMIT_MONTHLY=3
+      - sudo snapper -c root set-config TIMELINE_LIMIT_YEARLY=0
+
+      # enable automatic snapshots
+      - sudo systemctl enable --now snapper-timeline.timer
+      - sudo systemctl enable --now snapper-cleanup.timer
+      - sudo systemctl enable --now grub-btrfsd.service
+      - sudo grub-mkconfig -o /boot/grub/grub.cfg
+      - sudo mkinitcpio -P
+      - sudo snapper -c root create --description "Initial snapshot"
+      - sudo snapper -c root list
 
   - name: setup symlinks
     enable: true
