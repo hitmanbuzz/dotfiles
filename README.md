@@ -19,37 +19,9 @@ For Display Manager, select `SDDM` as it works properly. Others also works but i
 ```
 git clone --recurse-submodules https://github.com/hitmanbuzz/dotfiles.git
 cd dotfiles
-chmod +x install.sh
-./install.sh
+chmod +x ./bin/symlinker-linux-amd64
+chmod +x ./bin/rice_manager
+./bin/rice_manager ./rice.yaml
 ```
-
-## [AppImage Integrator](https://github.com/apapamarkou/appimage-integrator)
-```
-cd scripts
-cd appimage-integrator-1.0.2
-chmod +x install.sh
-./install.sh
-```
-
-## Partial Installation (Need fish)
-
-> Symlink Configs
-```
-chmod +x bin/symlinker-linux-amd64
-./bin/symlinker-linux-amd64 links.json
-```
-
-> Install Packages
-```
-chmod +x scripts/packages.fish
-./scripts/packages.fish
-```
-    
-> Config Script
-```
-chmod +x scripts/config.fish
-./scripts/config.fish
-```
-
 
 https://github.com/user-attachments/assets/2905eea9-e217-406a-a51e-09f369cd8607
