@@ -1,1 +1,3 @@
 config/helix/runtime
+*.log
+*.logs

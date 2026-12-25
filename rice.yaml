@@ -1,0 +1,215 @@
+pkg_cmd:
+  - name: pacman
+    cmd: sudo pacman -S --needed --noconfirm
+    enable: true
+    pkgs:
+      # wayle
+      - gtk4
+      - gtk4-layer-shell
+      - gtksourceview5
+      - libpulse
+      - fftw
+      - libpipewire
+      - systemd-libs
+      - bluez
+      - bluez-utils
+      - networkmanager
+      - upower
+      - power-profiles-daemon
+      - pipewire
+      - wireplumber
+      - pipewire-pulse
+      
+      # qt6
+      - qt6-multimedia
+      - qt6-5compat
+      - qt6-declarative
+
+      # game
+      - steam
+      - lutris
+      - wine
+      - gamemode
+      - lib32-gamemode
+
+      # font
+      - ttf-liberation
+      - ttf-jetbrains-mono-nerd
+      - ttf-dejavu
+      - noto-fonts
+      - noto-fonts-cjk
+      - noto-fonts-emoji
+      - inter-font
+      - ttf-font-awesome
+      - ttf-noto-nerd
+
+      # development
+      - tmux
+      - helix
+      - gopls
+      - clang
+      - nmap
+      - go
+      - gcc
+      - docker
+      - docker-compose
+      - postgresql
+      - sqlite
+      - git
+      - lazygit
+
+      # window manager
+      - hyprland
+      - hyprshutdown
+      - hyprpolkitagent
+      - foot
+      - rofi
+
+      # screenshot
+      - slurp
+      - satty
+      - grim
+      - wl-clipboard
+
+      # file manager
+      - thunar
+      - thunar-volman
+      - thunar-archive-plugin
+      - file-roller
+      - tumbler
+      - ffmpegthumbnailer
+
+      # some gui apps
+      - qbittorrent
+      - gimp
+      - obs-studio
+      - libreoffice-still
+      - gnome-disk-utility
+      - pavucontrol
+
+      # other (cli)
+      - snapper
+      - snap-pac
+      - bat
+      - hwinfo
+      - eza
+      - starship
+      - brightnessctl
+      - inetutils
+      - fzf
+      - fd
+      - gvfs
+      - libmtp
+      - gvfs-mtp
+      - android-udev
+      - btop
+      - udisks2
+      - ntfs-3g
+      - ntfsprogs
+      - fastfetch
+      - unzip
+      - less
+      - stow
+      - xdg-user-dirs
+      - man-db
+      - man-pages
+      - xorg-xhost
+      - xdg-desktop-portal-hyprland
+      - xdg-desktop-portal
+      - yt-dlp
+      - libxres
+      - unrar
+
+      # easy-effects plugins
+      - lsp-plugins
+      - rnnoise
+      - calf
+
+      # vlc
+      - vlc
+      - vlc-plugin-ffmpeg
+      - vlc-plugin-dbus
+      - vlc-plugin-fluidsynth
+      - vlc-plugin-gme
+      - vlc-plugin-jack
+      - vlc-plugin-svg
+      - vlc-plugin-tag
+      - vlc-plugin-twolame
+      - vlc-plugin-vorbis
+      - vlc-plugin-x264
+      - vlc-plugin-x265
+
+  - name: yay
+    cmd: yay -S --needed --noconfirm
+    enable: true
+    pkgs:
+      - wlogout
+      - helium-browser-bin
+      - wayle-bin
+      - protonplus
+      - skwd-wall-v2-bin
+      - skwd-lens-bin
+      - deepfilternet-plus-bin
+
+pre_cmd:
+  - name: install yay
+    enable: true
+    cmds:
+      - sudo pacman -S --needed --noconfirm base-devel git
+      - cd /tmp
+      - git clone https://aur.archlinux.org/yay-bin.git
+      - cd yay-bin
+      - makepkg -si --noconfirm
+      - cd /tmp
+      - rm -rf yay-bin
+
+post_cmd:
+  - name: setup git config
+    enable: true
+    cmds:
+      - git config --global core.editor helix
+      - git config --global init.defaultBranch main
+
+  - name: setup font-config & user dirs
+    enable: true
+    cmds:
+      - fc-cache -fv
+      - xdg-user-dirs-update
+
+  - name: enable system services
+    enable: true
+    cmds:
+       - sudo systemctl enable --now bluetooth NetworkManager upower power-profiles-daemon
+
+  - name: setup game mode
+    enable: true
+    cmds:
+      - systemctl --user enable --now gamemoded
+      - sudo usermod -aG gamemode $USER
+
+  - name: setup skwd
+    enable: true
+    cmds:
+      - systemctl --user daemon-reload
+      - systemctl --user enable --now skwd-walld.service
+
+  - name: setup sddm theme
+    enable: true
+    cmds:
+      - chmod +x ../config/qylock/sddm.sh
+      - ./config/qylock/sddm.sh
+    
+  - name: setup cloudflare-warp
+    enable: true
+    cmds:
+      - sudo systemctl start warp-svc.service
+      - sudo systemctl enable --now warp-svc.service
+      - sudo systemctl status warp-svc.service
+      - echo "Warp Service Started..."
+      - warp-cli registration new
+      - echo "warp-cli registration done"
+
+  - name: setup symlinks
+    enable: true
+    cmds:
+      - ./bin/symlinker-linux-amd64 ./links.json
