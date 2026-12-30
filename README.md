@@ -23,4 +23,6 @@ chmod +x ./bin/rice_manager
 ./bin/rice_manager ./rice.yaml
 ```
 
-https://github.com/user-attachments/assets/2905eea9-e217-406a-a51e-09f369cd8607
+![Image-1](./screenshots/1.png)
+![Image-2](./screenshots/2.png)
+![Image-3](./screenshots/3.png)
