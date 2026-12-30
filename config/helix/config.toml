@@ -2,7 +2,7 @@ theme = "gruber-darker"
 
 [editor]
 line-number = "relative"
-mouse = false
+mouse = true
 true-color = true
 auto-format = true
 color-modes = true
